@@ -7,7 +7,7 @@ Made with love.
 
 Open the Website
 
-Visit: https://qGKw.github.io/viper-goldhen-host/
+Visit: https://viper1404.netlify.app/
 
 Open the link in the PS4 web browser. Wait for the page to finish loading, then press Start once and follow the on-screen status.
 
