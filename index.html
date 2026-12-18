@@ -301,6 +301,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin:1rem auto 0}
 .socials a{color:#b8f2fc;text-decoration:none;border:1px solid rgba(105,201,222,.3);border-radius:12px;padding:.42rem .84rem;font-weight:700;background:rgba(10,29,38,.78);transition:background .2s,border-color .2s}
 .socials a:hover{border-color:#82dff2;background:#12303c}
+.support-wrap{display:flex;justify-content:center;margin:1.05rem auto 0}
+.support-link{display:flex;align-items:center;gap:.72rem;min-width:14rem;padding:.68rem 1.05rem;border:1px solid rgba(118,222,240,.58);border-radius:14px;background:linear-gradient(115deg,rgba(17,55,67,.94),rgba(9,28,37,.96));color:#e9fbff;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06);transition:transform .18s,border-color .18s,box-shadow .18s}
+.support-link:hover{transform:translateY(-2px);border-color:#b1f2ff;box-shadow:0 12px 32px rgba(43,177,202,.18)}
+.support-heart{font-size:1.4rem;line-height:1;color:#ff7f9f;text-shadow:0 0 16px rgba(255,91,137,.4);animation:heartBeat 1.8s ease-in-out infinite}
+.support-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.05rem}
+.support-copy strong{font-size:.9rem;letter-spacing:.14em;color:#c6f6ff}
+.support-copy small{font-size:.73rem;color:#91adb7}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(1)}}
 #payloadHint{color:#a5bec7}
 @media(max-width:1100px){.wrap{padding:1rem 1rem 2rem}.settings{position:static;width:min(860px,100%);margin:1rem auto 0;background:linear-gradient(155deg,#0e1f28,#071018);border:1px solid rgba(87,201,232,.3);box-shadow:0 16px 38px rgba(0,0,0,.24)}#footer{position:static;margin:1.1rem 0 0;text-align:center}.ver-pill{position:static;align-self:flex-end;margin:0 0 .8rem}}
 @media(max-width:760px){.wrap{padding:1rem 1rem 2rem}.brand{margin-bottom:.75rem}.brand img{width:56px;height:56px}.brand-banner{max-height:120px;border-radius:12px}#homeCard{padding:1.3rem 1rem}.home-title{font-size:2.2rem}.settings{padding:1.1rem 1rem 1.35rem}.socials a{font-size:.87rem}}
@@ -333,7 +341,7 @@ window.jailbreakSuccess = function () {
 
   <div id="splash" aria-hidden="false">
     <main class="main">
-      <div class="brand"><img src="assets/logo.gif" alt="Viper logo"><div><div class="brand-title">VIPER</div><div class="brand-sub">DESIGN BY TRYKNOWME</div></div></div>
+      <div class="brand"><img src="assets/logo.gif" alt="Viper logo"><div><div class="brand-title">VIPER</div><div class="brand-sub">MADE WITH LOVE</div></div></div>
       <img class="brand-banner" src="assets/banner.gif" alt="Viper animated banner">
       <section class="hero card home-panel" id="homeCard">
         <div class="home-deco" aria-hidden="true">
@@ -354,6 +362,7 @@ window.jailbreakSuccess = function () {
         </div>
         <p id="sub" aria-live="polite">Press Start when ready</p>
         <nav class="socials" aria-label="Viper social accounts"><a href="https://x.com/TryKnowMe" target="_blank" rel="noopener">X · TryKnowMe</a><a href="https://www.tiktok.com/@r1.1" target="_blank" rel="noopener">TikTok · r1.1</a><a href="https://www.instagram.com/v48f" target="_blank" rel="noopener">Instagram · v48f</a></nav>
+        <div class="support-wrap"><a class="support-link" href="https://paypal.me/TryKnowMe" target="_blank" rel="noopener" aria-label="Support Viper through PayPal"><span class="support-heart" aria-hidden="true">♥</span><span class="support-copy"><strong>SUPPORT US</strong><small>Support the Viper project</small></span></a></div>
       </section>
 
       <section class="card home-info" id="homeInfo" aria-label="Console info">
