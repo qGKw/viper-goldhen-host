@@ -248,8 +248,8 @@ body.fail #runSteps{display:none!important}
 .rstep.active{border-color:#ffe566;color:#ffe566;background:#1239a8;font-weight:700}
 .rstep.done{border-color:#5fe39a;color:#5fe39a;background:rgba(20,90,55,.45)}
 /* Viper theme overrides */
-body{color:#d8f5ff;background:#071018;background-image:radial-gradient(ellipse at 50% 0%,#123448 0%,#071018 56%)}
-.wrap{padding-right:2rem}
+body{color:#d8f5ff;background:#050a0e;background-image:radial-gradient(ellipse at 52% 8%,#102d37 0%,#071018 48%,#050a0e 100%)}
+.wrap{padding-right:25rem}
 .ver-pill{right:1.5rem;background:#10232c;border-color:#57c9e8;color:#a9efff}
 #homeCard,#homeInfo,.card{background:rgba(12,27,35,.96);border-color:rgba(87,201,232,.35);box-shadow:0 18px 56px rgba(0,0,0,.3)}
 .home-title{color:#a9efff;text-shadow:0 0 24px rgba(87,201,232,.2)}
@@ -259,9 +259,22 @@ body{color:#d8f5ff;background:#071018;background-image:radial-gradient(ellipse a
 #run.retry{background:#a9efff}#sub{color:#b6cbd3}
 #homeInfo .label,#loaderInfo .label{color:#82dff2}
 .hi-chip{background:#10232c;border-color:#2e6472}.hi-chip .k{color:#91e4f4}
-.settings{background:#0b1b23;border-color:#214653}.settings .mini.model-pick.on{background:#57c9e8;color:#071018;border-color:#57c9e8}
+.settings{background:linear-gradient(165deg,rgba(13,31,40,.98),rgba(5,14,19,.99));border-left:1px solid rgba(87,201,232,.32);box-shadow:-18px 0 50px rgba(0,0,0,.24)}
+.settings .label{font-size:1.2rem;letter-spacing:.12em;color:#ecfbff}
+.settings .label.slim{color:#76dff4;letter-spacing:.16em}
+.settings .opt{background:linear-gradient(145deg,rgba(19,48,59,.92),rgba(10,26,34,.96));border:1px solid rgba(87,201,232,.48);border-radius:16px;box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.settings .opt .t{color:#a8f0ff}.settings .opt .d{color:#abc1ca}
+.settings .hint{color:#abc1ca;font-weight:600}
+.settings .mini{background:#0d2530;border:1px solid #315867;color:#cfedf4;transition:background .18s,border-color .18s,color .18s}
+.settings .mini:hover{border-color:#75e1f5}
+.settings .mini.on,.settings .mini.model-pick.on{background:#65d8ee;color:#04151b;border-color:#9ceeff;box-shadow:0 0 16px rgba(87,201,232,.22)}
+.recent-head{border-top:1px solid rgba(87,201,232,.18);padding-top:.9rem}
+.hrow{border-color:rgba(87,201,232,.14);color:#d6edf2}.hrow .hdate{color:#92aeb8}
+.hrow .ok{color:#69edb0}.hrow .fail{color:#ff9292}.hrow .hang{color:#ffd477}
 .rstep{background:#10232c;color:#c7eaf2}.rstep.active{border-color:#82dff2;color:#a9efff;background:#12303c}
-#footer{color:#b6cbd3}#footer a{color:#91e4f4}
+.rstep{background:#10232c;color:#c7eaf2}.rstep.active{border-color:#82dff2;color:#a9efff;background:#12303c}
+#footer{position:fixed;left:1rem;right:24rem;bottom:.9rem;color:#8daab4;font-size:.88rem;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}
+#footer b{font-weight:900}#footer .hosted{color:#a9efff;text-shadow:0 0 18px rgba(87,201,232,.28)}
 .brand{width:min(860px,100%);margin:0 auto 1rem;display:flex;align-items:center;gap:1rem}
 .brand img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid #57c9e8;box-shadow:0 0 26px rgba(87,201,232,.22)}
 .brand-title{font-weight:900;letter-spacing:.22em;color:#dffaff;font-size:1.25rem}.brand-sub{font-size:.85rem;color:#8eaab4;letter-spacing:.08em}
@@ -269,7 +282,8 @@ body{color:#d8f5ff;background:#071018;background-image:radial-gradient(ellipse a
 .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin:1rem auto 0}
 .socials a{color:#a9efff;text-decoration:none;border:1px solid #2e6472;border-radius:999px;padding:.38rem .8rem;font-weight:700;background:#10232c}
 .socials a:hover{border-color:#82dff2}
-@media(max-width:760px){.wrap{padding:1rem 1rem 3rem}.ver-pill{position:static;align-self:flex-end;margin:0 0 .8rem}.brand{margin-bottom:.75rem}.brand img{width:56px;height:56px}.brand-banner{max-height:120px;border-radius:12px}#homeCard{padding:1.3rem 1rem}.home-title{font-size:2.2rem}}
+@media(max-width:1100px){.wrap{padding:1rem 1rem 2rem}.settings{background:linear-gradient(165deg,#0d1f28,#071018);border:1px solid rgba(87,201,232,.3);box-shadow:0 16px 38px rgba(0,0,0,.24)}#footer{position:static;margin:1.1rem 0 0;text-align:center}}
+@media(max-width:760px){.wrap{padding:1rem 1rem 2rem}.ver-pill{position:static;align-self:flex-end;margin:0 0 .8rem}.brand{margin-bottom:.75rem}.brand img{width:56px;height:56px}.brand-banner{max-height:120px;border-radius:12px}#homeCard{padding:1.3rem 1rem}.home-title{font-size:2.2rem}.settings{padding:1.1rem 1rem 1.35rem}}
 </style>
 </head>
 <body>
@@ -399,7 +413,7 @@ window.jailbreakSuccess = function () {
     <p class="hint" id="historyEmpty">No runs yet</p>
   </section>
 
-  <footer id="footer"><b>Viper design, logo &amp; banner: <a href="https://x.com/TryKnowMe" target="_blank" rel="noopener">TryKnowMe</a> · GoldHEN by SiSTRo · Host source by <a href="https://github.com/X-F1REBALL-X" target="_blank" rel="noopener">X-F1REBALL-X</a> (AGPL-3.0)</b></footer>
+  <footer id="footer"><b class="hosted">Hosted By VIPER</b></footer>
 </div>
 
 <div id="wrap" style="display:none"><div id="state"></div><div id="out"></div></div>
