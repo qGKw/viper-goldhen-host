@@ -1,0 +1,499 @@
+﻿<!DOCTYPE html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05090f">
+<title>VIPER | PS4 Homebrew Host</title>
+
+<style>
+:root{color-scheme:dark;--bg:#05090f;--panel:#0e1f28;--panel2:#102d38;--line:#315563;--text:#e9faff;--muted:#a7bdc6;--soft:#8daab4;--lime:#73dff0;--gold:#79dced;--mono:"Courier New",Courier,monospace;--sans:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0;background:var(--bg);color:var(--text);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(ellipse at 48% 4%,#173947 0%,#0a1821 39%,#05090f 82%);}
+a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 48px));margin:0 auto}
+.topbar{height:74px;padding:0 clamp(22px,6vw,82px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(5,9,15,.82)}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(115,223,240,.58);border-radius:10px 3px 10px 3px;color:var(--lime);font:bold 14px var(--mono);transform:rotate(-5deg)}.brand-mark span{transform:rotate(5deg)}
+.brand-title{font:11px var(--mono);letter-spacing:.18em;color:#d8e2f5}.brand-title b{color:var(--text);font-weight:600}.top-meta{display:flex;align-items:center;gap:12px;color:#a7bdc6;font:9px var(--mono);letter-spacing:.12em}.live-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(115,223,240,.5)}
+main{position:relative;z-index:1}.hero{padding:70px 0 55px;display:grid;grid-template-columns:1fr minmax(390px,490px);gap:clamp(34px,7vw,100px);align-items:center}.eyebrow,.card-kicker,.field-label,.caption,.footer{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}.eyebrow{margin:0 0 20px;color:var(--lime);font-size:9px}.eyebrow i{display:inline-block;width:25px;height:1px;margin:0 9px 3px 0;background:var(--lime)}
+h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.065em;font-weight:650}h1 span{display:block;color:var(--lime)}.lede{max-width:455px;margin:23px 0 0;color:#a7bdc6;font-size:14px;line-height:1.85}.hero-foot{margin-top:30px;display:flex;align-items:center;gap:10px;color:#8daab4;font:9px var(--mono);letter-spacing:.08em}.hero-foot b{color:#d8e2f5;font-weight:500}.hero-foot .sep{width:1px;height:13px;background:var(--line);margin:0 4px}
+.console-card{position:relative;padding:26px 26px 22px;background:linear-gradient(145deg,rgba(14,31,40,.97),rgba(6,14,20,.98));border:1px solid #315563;border-radius:11px;box-shadow:0 28px 80px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.025)}.console-card:before{content:"";position:absolute;top:-1px;left:25px;width:78px;height:2px;background:linear-gradient(90deg,var(--lime),var(--gold));box-shadow:0 0 14px rgba(115,223,240,.3)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:21px}.card-kicker{margin:0 0 8px;color:#a7bdc6;font-size:8px}.card-head h2{margin:0;font-size:20px;letter-spacing:-.03em;font-weight:550}.card-step{color:#8daab4;font:9px var(--mono)}.card-step b{color:var(--lime);font-weight:500}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}.status-cell{min-height:55px;padding:10px 12px;border:1px solid rgba(255,255,255,.065);border-radius:5px;background:rgba(8,21,29,.72)}.lbl{display:block;color:#a7bdc6;font:8px var(--mono);letter-spacing:.11em;text-transform:uppercase}.val{display:block;margin-top:3px;color:#eef3ff;font:11px var(--mono);word-break:break-word}.val.ok{color:var(--lime)}.val.warn{color:var(--gold)}.val.err{color:#ff8078}.val.dim{color:#a7bdc6}
+.firmware-row{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-top:3px}.field-label{display:block;margin-bottom:8px;color:#a7bdc6;font-size:8px}.firmware-select-wrap{position:relative;max-width:185px;width:48%}.firmware-select-wrap:after{content:"⌄";position:absolute;right:13px;top:7px;color:var(--lime);font-size:18px;pointer-events:none}select{appearance:none;width:100%;height:43px;padding:0 34px 0 12px;background:#0b2029;border:1px solid rgba(115,223,240,.28);border-radius:5px;color:var(--text);font:13px var(--mono);outline:none}select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(115,223,240,.12)}select option{background:#0e1f28;color:var(--text)}.selected-value{text-align:right}.selected-value .val{font-size:13px;color:var(--lime)}.selection-note{min-height:17px;margin:8px 0 15px;font:9px var(--mono);letter-spacing:.015em}.selection-note.ok{color:#73dff0}.selection-note.warn{color:var(--gold)}.selection-note.dim{color:#8daab4}
+.model-row{display:none;margin:13px 0 0}.model-row.visible{display:block}.model-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.model-choice{min-height:43px;border:1px solid rgba(115,223,240,.28);border-radius:5px;background:#0b2029;color:var(--text);font:bold 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.model-choice[aria-pressed="true"]{border-color:var(--lime);background:rgba(115,223,240,.12);color:var(--lime);box-shadow:inset 0 0 0 1px rgba(115,223,240,.25)}.model-choice:focus-visible{outline:2px solid #fff;outline-offset:2px}.model-note{margin:6px 0 0;color:#a7bdc6;font:9px/1.5 var(--mono)}
+#picker{display:none;margin-top:6px;padding-top:17px;border-top:1px solid var(--line)}.ptitle{margin:0 0 11px;color:#a7bdc6;text-align:center;font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase}.btns{display:flex;gap:10px}.btn{flex:1;min-height:47px;padding:0 14px;border:1px solid var(--lime);border-radius:5px;background:var(--lime);color:#0e1f28;font:bold 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;cursor:pointer;transition:background .16s ease,transform .16s ease,border-color .16s ease}.btn:hover:not(:disabled){background:#b0f4ff;transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--text);border-color:#417185}.btn.ghost:hover:not(:disabled){border-color:var(--lime);color:var(--lime)}.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}.btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+#pro-dmem-card{margin-top:14px;padding:14px;border:1px solid rgba(102,214,235,.25);border-radius:6px;background:rgba(102,214,235,.045)}#pro-dmem-card[hidden]{display:none!important}.pro-dmem-kicker{margin:0 0 5px;color:var(--gold);font:8px var(--mono);letter-spacing:.12em;text-transform:uppercase}.pro-dmem-copy{margin:0;color:#a7bdc6;font-size:10px;line-height:1.6}
+#note{min-height:17px;margin:12px 0 0;text-align:center;color:#a7bdc6;font:9px var(--mono);letter-spacing:.02em}
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.075);border-bottom:1px solid rgba(255,255,255,.075)}.info-item{display:flex;gap:13px;align-items:flex-start;padding:21px 20px;border-right:1px solid rgba(255,255,255,.075)}.info-item:first-child{padding-left:0}.info-item:last-child{padding-right:0;border-right:0}.info-num{color:#8daab4;font:8px var(--mono);padding-top:2px}.info-icon{color:var(--lime);font-size:15px;line-height:1}.info-item h3{margin:0 0 5px;font-size:11px;font-weight:550}.info-item p{margin:0;color:#a7bdc6;font-size:10px;line-height:1.55}
+.notice{margin:25px 0 28px;padding:16px 18px;display:grid;grid-template-columns:23px 1fr auto;align-items:center;gap:12px;border:1px solid rgba(102,214,235,.18);border-radius:7px;background:rgba(102,214,235,.035)}.notice-icon{width:19px;height:19px;display:grid;place-items:center;border:1px solid rgba(102,214,235,.45);border-radius:50%;color:var(--gold);font:11px Georgia,serif}.notice p{margin:0;color:#a7bdc6;font-size:10px;line-height:1.65}.notice a{color:#d8e2f5;font:8px var(--mono);letter-spacing:.08em;white-space:nowrap}.notice a span{color:var(--gold)}
+.channels{padding:42px 0 36px}.channels-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:19px}.channels-head .eyebrow{margin-bottom:9px}.channels-title{margin:0;font-size:clamp(23px,3vw,31px);letter-spacing:-.04em;font-weight:560}.channels-copy{max-width:330px;margin:0;color:#a7bdc6;font-size:11px;line-height:1.7}.channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.channel-card{position:relative;min-height:120px;padding:19px;display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:16px;overflow:hidden;border:1px solid rgba(255,255,255,.085);border-radius:9px;background:linear-gradient(130deg,rgba(14,31,40,.95),rgba(6,14,20,.96));transition:border-color .18s ease,transform .18s ease,background .18s ease}.channel-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,var(--lime),transparent);opacity:.7}.channel-card:hover{transform:translateY(-2px);border-color:rgba(115,223,240,.32);background:linear-gradient(130deg,rgba(18,45,56,.98),rgba(6,14,20,.98))}.channel-card:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.channel-logo{width:58px;height:58px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(115,223,240,.34);border-radius:17px 6px 17px 6px;background:#0e1f28;box-shadow:inset 0 0 20px rgba(115,223,240,.07)}.channel-avatar{width:100%;height:100%;display:block;object-fit:cover}.channel-logo.gamerz{border-color:rgba(102,214,235,.4);background:#0e1f28}.channel-info{min-width:0}.channel-kicker{display:block;margin-bottom:4px;color:#a7bdc6;font:8px var(--mono);letter-spacing:.13em;text-transform:uppercase}.channel-name{display:block;color:#e9faff;font-size:16px;font-weight:600;letter-spacing:-.02em}.channel-desc{display:block;margin-top:3px;color:#a7bdc6;font-size:10px;line-height:1.45}.channel-action{display:flex;align-items:center;gap:7px;align-self:center;padding-right:3px;color:#d8e2f5;font:8px var(--mono);letter-spacing:.08em}.youtube-mark{width:23px;height:16px;display:grid;place-items:center;border-radius:5px;background:#f03;color:white}.youtube-mark svg{width:9px;height:9px;display:block;fill:currentColor}.channel-arrow{position:absolute;right:17px;top:15px;color:#8daab4;font:12px var(--mono)}
+.footer{min-height:59px;padding:0 clamp(22px,6vw,82px);display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid rgba(255,255,255,.07);color:#a7bdc6;font-size:8px}.footer a{color:#a7bdc6}.footer b{color:var(--lime);font-weight:500}
+@media(max-width:850px){.shell{width:min(620px,calc(100% - 38px))}.hero{padding:56px 0 42px;grid-template-columns:1fr;gap:30px}.hero-copy{max-width:560px}.console-card{width:100%}.info-item{padding-inline:12px;gap:8px}.notice{grid-template-columns:23px 1fr}.notice a{grid-column:2;padding-top:4px}.channels-head{align-items:flex-start;flex-direction:column;gap:8px}.channels-copy{max-width:470px}}
+@media(max-width:560px){.topbar{height:64px;padding-inline:18px}.top-meta{font-size:8px;gap:8px}.shell{width:calc(100% - 34px)}.hero{padding:43px 0 32px}.eyebrow{font-size:8px}h1{font-size:clamp(46px,13vw,68px)}.lede{font-size:13px}.console-card{padding:21px 17px 18px}.status-grid{gap:6px}.status-cell{padding:9px}.firmware-row{align-items:flex-end}.firmware-select-wrap{max-width:none;width:58%}.info-strip{grid-template-columns:1fr}.info-item,.info-item:first-child,.info-item:last-child{min-height:64px;padding:15px 3px;border-right:0;border-bottom:1px solid rgba(255,255,255,.075)}.info-item:last-child{border-bottom:0}.notice{padding:14px;align-items:start}.channels{padding:32px 0 26px}.channel-grid{grid-template-columns:1fr;gap:10px}.channel-card{min-height:105px;padding:15px;grid-template-columns:51px 1fr auto;gap:12px}.channel-logo{width:51px;height:51px}.channel-name{font-size:15px}.channel-desc{max-width:220px}.footer{padding:17px 18px;flex-wrap:wrap;font-size:7px}.footer .foot-mid{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.11;background-image:linear-gradient(rgba(125,219,239,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(125,219,239,.08) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+#lightning-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.58}
+body>*:not(#lightning-bg){position:relative;z-index:1}
+.viper-mark{width:42px;height:42px;overflow:hidden;border-radius:50%;padding:0;background:#0a1821}.viper-mark img{width:100%;height:100%;object-fit:cover}
+.brand-banner-wrap{position:relative;z-index:1;width:min(640px,calc(100% - 32px));height:clamp(150px,44vw,320px);margin:12px auto 0;overflow:hidden;border-radius:14px;border:1px solid rgba(115,223,240,.25);box-shadow:0 12px 38px rgba(0,0,0,.28)}.brand-banner-wrap img{width:100%;height:100%;display:block;object-fit:cover}
+.creator-links{display:flex;flex-wrap:wrap;gap:10px}.creator-links a{min-height:44px;padding:10px 14px;display:flex;align-items:center;gap:8px;border:1px solid rgba(115,223,240,.24);border-radius:8px;background:rgba(13,28,54,.8);color:#eaf1ff;font:10px var(--mono);letter-spacing:.05em}.creator-links a b{color:#73dff0}.creator-links .support-link{border-color:rgba(102,214,235,.4);background:rgba(18,57,168,.58)}.creator-links .support-link span{color:#ff87b0;font-size:18px}
+.language-toggle{padding:8px 11px;border:1px solid rgba(115,223,240,.38);border-radius:999px;background:#0e1f28;color:#73dff0;font:11px var(--sans);font-weight:700;cursor:pointer}.language-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:560px){.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding-block:9px}.top-meta{display:none}.language-toggle{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){#lightning-bg{display:none}}
+
+</style>
+</head>
+<body>
+<canvas id="lightning-bg" aria-hidden="true"></canvas>
+<header class="topbar">
+  <a class="brand" href="./index.html" aria-label="VIPER GoldHEN host">
+    <span class="brand-mark viper-mark"><img src="./assets/logo.gif" alt="VIPER"></span>
+    <span class="brand-title">VIPER <b>GOLDHEN</b></span>
+  </a>
+  <div class="top-meta"><i class="live-dot" aria-hidden="true"></i><span>PS4 HOST</span><span>·</span><span>10.01 — 14.04</span></div><button id="language-toggle" class="language-toggle" type="button" aria-label="Change language">العربية</button>
+</header>
+<div class="brand-banner-wrap"><img src="./assets/banner.gif" alt="VIPER animated banner"></div>
+<main class="shell">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><i></i> VIPER CONSOLE HOST / PS4</p>
+      <h1 id="page-title">VIPER <span>GOLDHEN.</span></h1>
+      <p class="lede">A clean PS4 host experience. Check your console firmware, choose a payload, and view offline cache status before launch.</p>
+      <div class="hero-foot"><b>GOLDHEN</b><span class="sep"></span><span>HEN</span><span class="sep"></span><span>OFFLINE CACHE</span></div>
+    </div>
+
+    <section class="console-card" aria-labelledby="console-title">
+      <div class="card-head">
+        <div><p class="card-kicker">CONSOLE SETUP</p><h2 id="console-title">Host PS4</h2></div>
+        <span class="card-step"><b>01</b> / 02</span>
+      </div>
+      <div class="status-grid" aria-live="polite">
+        <div class="status-cell"><span class="lbl">Detected firmware</span><span class="val" id="v-fw">Detecting…</span></div>
+        <div class="status-cell"><span class="lbl">Host compatibility</span><span class="val" id="v-sup">—</span></div>
+        <div class="status-cell"><span class="lbl">Host status</span><span class="val" id="v-st">Checking firmware…</span></div>
+        <div class="status-cell"><span class="lbl">Offline cache</span><span class="val" id="v-cache">—</span></div>
+      </div>
+
+      <div class="firmware-row">
+        <div class="firmware-select-wrap">
+          <label class="field-label" for="fw-select">SELECT FIRMWARE</label>
+          <select id="fw-select" name="firmware" aria-describedby="selection-note">
+            <option value="" selected disabled>Select firmware</option>
+            <option value="10.01">10.01</option><option value="11.00">11.00</option>
+            <option value="11.50">11.50</option><option value="11.52">11.52</option>
+            <option value="12.00">12.00</option><option value="12.02">12.02</option>
+            <option value="12.50">12.50</option><option value="12.52">12.52</option>
+            <option value="13.00">13.00</option><option value="13.02">13.02</option>
+            <option value="13.04">13.04</option><option value="13.50">13.50</option>
+            <option value="13.52">13.52</option><option value="14.00">14.00</option>
+            <option value="14.02">14.02</option><option value="14.04">14.04</option>
+          </select>
+        </div>
+        <div class="selected-value"><span class="field-label">SELECTED</span><span class="val" id="v-selected">—</span></div>
+      </div>
+      <div class="model-row" id="model-row">
+        <span class="field-label">PS4 MODEL</span>
+        <div class="model-choices" id="model-choices" role="group" aria-label="Choose PS4 model">
+          <button class="model-choice" type="button" data-model="fat" aria-pressed="false">Fat</button>
+          <button class="model-choice" type="button" data-model="slim" aria-pressed="false">Slim</button>
+          <button class="model-choice" type="button" data-model="pro" aria-pressed="false">Pro</button>
+        </div>
+        <p class="model-note" id="model-note">Choose Fat, Slim, or Pro. On PS4 Pro 14.04, GoldHEN uses the DMEM launch path.</p>
+      </div>
+      <div id="pro-dmem-card" hidden>
+        <p class="pro-dmem-kicker">PS4 Pro 14.04 · GoldHEN</p>
+        <p class="pro-dmem-copy">The DMEM launch path may release memory used by another process. The browser or video playback may stop and a restart may be needed. Start after a full reboot, with no games or apps open.</p>
+      </div>
+      <p id="selection-note" class="selection-note dim" aria-live="polite">The host checks the firmware reported by the console browser.</p>
+
+      <div id="picker" aria-live="polite">
+        <div class="ptitle" id="picker-title">Ready</div>
+        <div class="btns" id="btn-container"></div>
+      </div>
+      <div id="note" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <section class="info-strip" aria-label="Funzioni host">
+    <article class="info-item"><span class="info-num">01</span><span class="info-icon" aria-hidden="true">◈</span><div><h3>Firmware detection</h3><p>The console firmware is detected from the PS4 browser.</p></div></article>
+    <article class="info-item"><span class="info-num">02</span><span class="info-icon" aria-hidden="true">◎</span><div><h3>GoldHEN or HEN</h3><p>Choose the available payload for the detected firmware.</p></div></article>
+    <article class="info-item"><span class="info-num">03</span><span class="info-icon" aria-hidden="true">▱</span><div><h3>Offline cache</h3><p>Cache status and updates appear here.</p></div></article>
+  </section>
+
+  <section class="channels viper-community" aria-labelledby="channels-title">
+    <div class="channels-head"><div><p class="eyebrow"><i></i> VIPER / CREATOR</p><h2 class="channels-title" id="channels-title">Follow VIPER</h2></div><p class="channels-copy">Updates and project news from TryKnowMe.</p></div>
+    <div class="creator-links"><a href="https://x.com/TryKnowMe" target="_blank" rel="noopener noreferrer">X <b>@TryKnowMe</b></a><a href="https://www.tiktok.com/@r1.1" target="_blank" rel="noopener noreferrer">TikTok <b>@r1.1</b></a><a href="https://www.instagram.com/v48f" target="_blank" rel="noopener noreferrer">Instagram <b>@v48f</b></a><a class="support-link" href="https://paypal.me/TryKnowMe" target="_blank" rel="noopener noreferrer"><span>♥</span><b>SUPPORT VIPER</b></a></div>
+  </section>
+  <aside class="notice">
+    <span class="notice-icon" aria-hidden="true">i</span>
+    <p>The firmware selector is a convenience. It does not override console detection or modify exploit offsets. Use this host only on a PS4 you own.</p>
+  </aside>
+</main>
+<footer class="footer"><span>© <span id="year"></span> VIPER</span><span class="foot-mid">HOSTED BY VIPER · MADE WITH LOVE</span><span>FIRMWARE 10.01 — 14.04</span></footer><script>
+(function () {
+
+    var AR = {
+      "VIPER CONSOLE HOST / PS4":"مستضيف VIPER لجهاز PS4","VIPER":"فايبر","GOLDHEN":"قولد هين","PS4 HOST":"مستضيف PS4","CONSOLE SETUP":"إعداد الجهاز","Host PS4":"مستضيف PS4",
+      "Detected firmware":"إصدار النظام المكتشف","Host compatibility":"التوافق","Host status":"حالة المستضيف","Offline cache":"التخزين المؤقت دون اتصال","Detecting…":"جارٍ الكشف…","Checking firmware…":"جارٍ فحص إصدار النظام…",
+      "SELECT FIRMWARE":"اختر إصدار النظام","Select firmware":"اختر إصدار النظام","SELECTED":"المحدد","PS4 MODEL":"طراز PS4","Choose PS4 model":"اختر طراز PS4","Fat":"عادي","Slim":"سليم","Pro":"برو",
+      "Choose Fat, Slim, or Pro. On PS4 Pro 14.04, GoldHEN uses the DMEM launch path.":"اختر Fat أو Slim أو Pro. على PS4 Pro بإصدار 14.04 يستخدم GoldHEN مسار DMEM.",
+      "PS4 Pro 14.04 · GoldHEN":"PS4 Pro 14.04 · GoldHEN","The DMEM launch path may release memory used by another process. The browser or video playback may stop and a restart may be needed. Start after a full reboot, with no games or apps open.":"قد يحرر مسار DMEM ذاكرة يستخدمها تطبيق آخر. قد يتوقف المتصفح أو الفيديو وقد تحتاج إلى إعادة تشغيل الجهاز. ابدأ بعد تشغيل كامل ومن دون ألعاب أو تطبيقات مفتوحة.",
+      "The host checks the firmware reported by the console browser.":"يتحقق المستضيف من الإصدار الذي يعرضه متصفح الجهاز.","Ready":"جاهز","Choose a payload (press X)":"اختر الحمولة (اضغط X)","Press X to launch":"اضغط X للبدء","START GOLDHEN":"ابدأ GoldHEN","GoldHEN":"GoldHEN","HEN":"HEN",
+      "The selected firmware does not match the console.":"الإصدار المحدد لا يطابق الجهاز.","Choose Fat, Slim, or Pro to continue on firmware 14.04.":"اختر Fat أو Slim أو Pro للمتابعة على إصدار 14.04.","Selection matches the detected firmware.":"الإصدار المحدد يطابق الإصدار المكتشف.",
+      "This firmware is not listed as supported. Launch is disabled.":"هذا الإصدار غير مدرج ضمن الإصدارات المدعومة. بدء التشغيل معطل.","Not supported":"غير مدعوم","Unsupported firmware":"إصدار غير مدعوم","Starting host...":"جارٍ بدء المستضيف...","Cache updated":"تم تحديث التخزين المؤقت","Reload page":"أعد تحميل الصفحة",
+      "Firmware detection":"اكتشاف إصدار النظام","The console firmware is detected from the PS4 browser.":"يُكتشف إصدار الجهاز من متصفح PS4.","GoldHEN or HEN":"GoldHEN أو HEN","Choose the available payload for the detected firmware.":"اختر الحمولة المتاحة للإصدار المكتشف.","Cache status and updates appear here.":"تظهر هنا حالة التخزين المؤقت وتحديثاته.",
+      "Follow VIPER":"تابع VIPER","Updates and project news from TryKnowMe.":"آخر الأخبار والتحديثات من TryKnowMe.","SUPPORT VIPER":"ادعم VIPER","The firmware selector is a convenience. It does not override console detection or modify exploit offsets. Use this host only on a PS4 you own.":"اختيار الإصدار للعرض فقط ولا يتجاوز اكتشاف الجهاز أو يغير بيانات الاستغلال. استخدم المستضيف على جهاز تملكه فقط.",
+      "HOSTED BY VIPER · MADE WITH LOVE":"مستضاف من VIPER · صنع بحب","Offline cache ready":"التخزين المؤقت جاهز","Checking for cache updates...":"جارٍ التحقق من تحديث التخزين المؤقت...","Saving offline cache...":"جارٍ حفظ التخزين المؤقت...","Offline cache is not supported":"التخزين المؤقت غير مدعوم",
+      "Cache unavailable — reconnect and reload":"التخزين المؤقت غير متاح — اتصل بالشبكة وأعد التحميل","Cache updated · reloading":"تم التحديث · جارٍ إعادة التحميل","Cache updated · reload the page":"تم التحديث · أعد تحميل الصفحة","Not a PS4":"ليس جهاز PS4","Supported":"مدعوم","Not verified":"غير متحقق منه",
+      "Follow VIPER":"تابع VIPER","X":"X","TikTok":"تيك توك","Instagram":"إنستغرام"
+    };
+    var lang = "en";
+    try { lang = localStorage.getItem("viper-language") || (/^ar/i.test(navigator.language || "") ? "ar" : "en"); } catch(e) { lang = /^ar/i.test(navigator.language || "") ? "ar" : "en"; }
+    function tr(value) { value = String(value == null ? "" : value); if (lang !== "ar") return value; if (AR[value]) return AR[value]; var m = /^Offline cache (\d+)%$/.exec(value); return m ? "التخزين المؤقت " + m[1] + "٪" : value; }
+    function applyLanguage() {
+      document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      function visit(node) { for (var i=0;i<node.childNodes.length;i++) { var child=node.childNodes[i]; if(child.nodeType===3){var raw=child.nodeValue,trim=raw.trim(),translated=tr(trim);if(translated!==trim)child.nodeValue=raw.replace(trim,translated);} else if(child.nodeType===1 && child.tagName!=="SCRIPT" && child.tagName!=="STYLE") visit(child); } }
+      visit(document.body); var toggle=document.getElementById("language-toggle"); if(toggle){toggle.textContent=lang==="ar"?"English":"العربية";toggle.addEventListener("click",function(){try{localStorage.setItem("viper-language",lang==="ar"?"en":"ar");}catch(e){}location.reload();},false);}
+    }
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = tr(txt);
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    var yearNode = $("year"); if (yearNode) yearNode.textContent = new Date().getFullYear(); applyLanguage();
+    /* Every row js/ps4_offsets.js carries, and which kernel stage drives it:
+         10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
+         12.50-12.52  poops      (js/chain_poops.js)
+         13.00-13.52  this page  (js/jb.js)
+         14.00-14.02  afterglow  (js/afterglow.js, shared GoldHEN B19 / hen_1404.bin)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, shared GoldHEN B19 / hen_1404.bin)
+       13.00 is not poops here: its row has the full kernel table and is
+       proven through the aio chain this page already runs.
+       12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
+       starts at 12.50, so nothing drives them. */
+    var SUPPORTED = {
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var supported = fwnum !== null && SUPPORTED[fwnum] === 1;
+    var fwSelect = $("fw-select");
+    var firmwareOptions = ["10.01", "11.00", "11.50", "11.52", "12.00", "12.02", "12.50", "12.52", "13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02", "14.04"];
+    var savedFirmware = null;
+    try { savedFirmware = localStorage.getItem("b33-goldhen-firmware"); } catch (e) {}
+    if (key && firmwareOptions.indexOf(key) !== -1) fwSelect.value = key;
+    else if (savedFirmware && firmwareOptions.indexOf(savedFirmware) !== -1) fwSelect.value = savedFirmware;
+
+    var modelRow = $("model-row");
+    var modelChoiceButtons = document.querySelectorAll(".model-choice");
+    var modelValues = ["fat", "slim", "pro"];
+    var selectedModel = "";
+    var proDmemCard = $("pro-dmem-card");
+    function updateProDmemNotice() {
+        if (!proDmemCard) return;
+        proDmemCard.hidden = !(key === "14.04" && supported
+          && fwSelect.value === "14.04" && selectedModel === "pro");
+    }
+    var savedModel = null;
+    try { savedModel = localStorage.getItem("b33-goldhen-console-model"); } catch (e) {}
+    var requestedModel = params.get("model");
+    if (modelValues.indexOf(requestedModel) !== -1) selectedModel = requestedModel;
+    else if (modelValues.indexOf(savedModel) !== -1) selectedModel = savedModel;
+    function renderModelChoices() {
+        for (var mi = 0; mi < modelChoiceButtons.length; mi++) {
+            var choice = modelChoiceButtons[mi];
+            var active = choice.getAttribute("data-model") === selectedModel;
+            choice.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+    }
+    function chooseModel(value) {
+        if (modelValues.indexOf(value) === -1) return;
+        selectedModel = value;
+        renderModelChoices();
+        try { localStorage.setItem("b33-goldhen-console-model", selectedModel); } catch (e) {}
+        updateProDmemNotice();
+        updateFirmwareChoice();
+    }
+    if (key) modelRow.className = "model-row visible";
+    renderModelChoices();
+    for (var mc = 0; mc < modelChoiceButtons.length; mc++) {
+        modelChoiceButtons[mc].addEventListener("click", function () {
+            chooseModel(this.getAttribute("data-model"));
+        }, false);
+    }
+
+    function updateFirmwareChoice() {
+        var selected = fwSelect.value;
+        updateProDmemNotice();
+        set("v-selected", selected || "—", selected ? "ok" : "dim");
+        var mismatch = !!(key && supported && selected !== key);
+        var modelMissing = key === "14.04" && supported && !selectedModel;
+        var hint = $("selection-note");
+        if (mismatch) {
+            hint.textContent = tr("The selected firmware does not match the console.");
+            hint.className = "selection-note warn";
+        } else if (modelMissing) {
+            hint.textContent = tr("Choose Fat, Slim, or Pro to continue on firmware 14.04.");
+            hint.className = "selection-note warn";
+        } else if (key && selected === key) {
+            hint.textContent = tr("Selection matches the detected firmware.");
+            hint.className = "selection-note ok";
+        } else {
+            hint.textContent = tr("The host checks the installed firmware again before launch.");
+            hint.className = "selection-note dim";
+        }
+        var buttons = $("btn-container").querySelectorAll("button");
+        for (var i = 0; i < buttons.length; i++) buttons[i].disabled = mismatch || modelMissing;
+        if (buttons.length && (buttons[0].textContent.indexOf("GoldHEN") === 0
+            || buttons[0].textContent === "START GOLDHEN")) {
+            buttons[0].textContent = tr(key === "14.04" && selectedModel === "pro" ? "START GOLDHEN" : "GoldHEN");
+        }
+        updateProDmemNotice();
+        if (mismatch) setState("Firmware selection mismatch", "warn");
+        else if (modelMissing) setState("Choose PS4 model", "warn");
+        else if (supported && $("picker").style.display === "block") setState("Ready", "ok");
+        try { localStorage.setItem("b33-goldhen-firmware", selected); } catch (e) {}
+    }
+    fwSelect.addEventListener("change", updateFirmwareChoice, false);
+
+    set("v-fw", key || "Not a PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "Supported" : "Not supported", supported ? "ok" : "err");
+    updateFirmwareChoice();
+
+    function go(payload) {
+        setState("Starting host...", "warn");
+        try { localStorage.removeItem("b33-goldhen-launch-status"); } catch (e) {}
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        options.delete("launch");
+        if (payload) options.set("payload", payload);
+        if (selectedModel) options.set("model", selectedModel);
+        else options.delete("model");
+        var proDmemAuto = payload === "goldhen" && key === "14.04"
+          && supported && fwSelect.value === "14.04" && selectedModel === "pro";
+        if (proDmemAuto) {
+            options.set("pro_dmem_manual", "1");
+            options.set("pro_dmem_auto", "1");
+            options.set("log", "1");
+        } else {
+            options.delete("pro_dmem_manual");
+            options.delete("pro_dmem_auto");
+        }
+        options.set("launch", "1");
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        updateProDmemNotice();
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            setState("Unsupported firmware", "err");
+            ptitle.textContent = lang === "ar" ? "غير مدعوم (" + (key || "؟") + ")" : "Not supported (" + (key || "unknown") + ")";
+            var unsupportedInfo = document.createElement("p");
+            unsupportedInfo.className = "selection-note warn";
+            unsupportedInfo.textContent = tr("This firmware is not listed as supported. Launch is disabled.");
+            container.appendChild(unsupportedInfo);
+            return;
+        } else {
+            setState("Ready", "ok");
+            var proDmemAuto = key === "14.04" && selectedModel === "pro";
+            ptitle.textContent = tr(proDmemAuto ? "Press X to launch" : "Choose a payload (press X)");
+
+            /* ── GoldHEN (default, always focused first) ── */
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = tr(proDmemAuto ? "START GOLDHEN" : "GoldHEN");
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.onclick = function () { go("goldhen"); };
+
+            /* ── HEN (only reachable by navigating right / sliding pad) ── */
+            container.appendChild(btnGH);
+            var btnHen = null;
+            if (!proDmemAuto) {
+                btnHen = document.createElement("button");
+                btnHen.className = "btn ghost";
+                btnHen.textContent = tr("HEN");
+                btnHen.setAttribute("tabindex", "2");
+                btnHen.onclick = function () { go("hen"); };
+                container.appendChild(btnHen);
+            }
+            updateFirmwareChoice();
+
+            /*
+             * Focus GoldHEN immediately. Pressing X on the PS4 controller
+             * fires the focused button immediately.
+             */
+            if (key === "14.04" && supported && !selectedModel && modelChoiceButtons.length)
+                modelChoiceButtons[0].focus();
+            else btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+            /*
+             * Keyboard trap: arrow-key / D-pad navigation between payloads.
+             */
+            function handleNav(e) {
+                var focused = document.activeElement;
+                if (!btnHen) return;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
+                    else if (focused === btnHen) { btnGH.focus(); }
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
+                }
+            }
+
+            if (btnHen) {
+                btnGH.addEventListener("keydown", handleNav);
+                btnHen.addEventListener("keydown", handleNav);
+            }
+        }
+    }
+
+    function promptReload() {
+        setState("Update ready", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = tr("Cache updated");
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = tr("Reload page");
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+
+    function cacheReady() {
+        setCache("Offline cache ready", true);
+        showPicker(supported);
+    }
+    function cacheChecking() {
+        setCache("Checking for cache updates...", false);
+        $("picker").style.display = "none";
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("Cache unavailable — reconnect and reload", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try {
+            ac.swapCache();
+            setCache("Cache updated · reloading", true);
+            setTimeout(function () { location.reload(); }, 50);
+        } catch (e) {
+            setCache("Cache updated · reload the page", true);
+            promptReload();
+        }
+    }
+    function cacheDownloading() {
+        setCache("Saving offline cache...", false);
+        $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("Offline cache is not supported", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("checking",    cacheChecking, false);
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("cache offline " + Math.round(e.loaded / e.total * 100) + "%", false);
+        }, false);
+        ac.addEventListener("cached",      cacheReady,    false);
+        ac.addEventListener("noupdate",    cacheReady,    false);
+        ac.addEventListener("updateready", cacheUpdated,  false);
+        ac.addEventListener("error",       cacheError,    false);
+        ac.addEventListener("obsolete",    cacheError,    false);
+
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (ac.status === ac.CHECKING)    cacheChecking();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else {
+            cacheChecking();
+            try { ac.update(); } catch (e) { cacheReady(); }
+        }
+    }
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById("lightning-bg"),x=c&&c.getContext&&c.getContext("2d");
+  if(!x||window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var w=0,h=0,d=Math.min(window.devicePixelRatio||1,1.1),drops=[],lines=[],flashUntil=0,raf=window.requestAnimationFrame||function(fn){return setTimeout(fn,40)};
+  function size(){
+    w=window.innerWidth||document.documentElement.clientWidth;h=window.innerHeight||document.documentElement.clientHeight;
+    c.width=Math.floor(w*d);c.height=Math.floor(h*d);c.style.width=w+"px";c.style.height=h+"px";x.setTransform(d,0,0,d,0,0);
+    drops=[];var count=Math.max(42,Math.min(105,Math.floor(w*h/12500)));
+    for(var i=0;i<count;i++)drops.push({x:Math.random()*w,y:Math.random()*h,len:10+Math.random()*15,speed:5+Math.random()*7,drift:1+Math.random()*2});
+  }
+  function makeBolt(a,b,e,f,n){
+    if(n>5)return;var m=(a+e)/2+(Math.random()-.5)*Math.abs(f-b)*.42,q=(b+f)/2;
+    lines.push([a,b,m,q],[m,q,e,f]);
+    if(n<3&&Math.random()<.48)makeBolt(m,q,m+(Math.random()-.5)*w*.18,q+Math.random()*(f-q)*.7,n+1);
+  }
+  function strike(){
+    lines=[];makeBolt(w*.08+Math.random()*w*.84,0,Math.random()*w,h*(.52+Math.random()*.4),0);flashUntil=Date.now()+110;
+    setTimeout(function(){strike();},4200+Math.random()*5000);
+  }
+  function draw(){
+    if(document.hidden){setTimeout(draw,650);return;}
+    x.clearRect(0,0,w,h);x.lineWidth=.8;x.strokeStyle="rgba(190,230,242,.19)";x.beginPath();
+    for(var i=0;i<drops.length;i++){
+      var p=drops[i];x.moveTo(p.x,p.y);x.lineTo(p.x-p.drift,p.y+p.len);p.x-=p.drift;p.y+=p.speed;
+      if(p.y>h+20){p.y=-20-Math.random()*80;p.x=Math.random()*w;}
+    }
+    x.stroke();
+    var now=Date.now();if(now<flashUntil){
+      var strength=(flashUntil-now)/110;x.fillStyle="rgba(115,223,240,"+(strength*.035)+")";x.fillRect(0,0,w,h);
+      x.save();x.globalAlpha=.42+strength*.45;x.lineWidth=1.7;x.lineCap="round";x.strokeStyle="rgba(205,246,255,.95)";x.shadowBlur=14;x.shadowColor="#73dff0";x.beginPath();
+      for(var j=0;j<lines.length;j++){var s=lines[j];x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3]);}
+      x.stroke();x.restore();
+    }
+    raf(draw);
+  }
+  size();window.addEventListener("resize",size,false);setTimeout(strike,1400+Math.random()*1600);draw();
+})();;
+</script>
+</body>
+</html>
